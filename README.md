@@ -1,223 +1,113 @@
-# claude-cost-guardrails
+![A WWII Operations Room — Edward Ardizzone, c.1943](ardizzone-operations-room-1943.jpg)
+*Edward Ardizzone, "A WWII Operations Room, possibly Italy," c. 1943. Ink and watercolor. Public domain.*
 
-Five cost containment patterns for production multi-agent AI systems built with Claude Code.
+---
 
-These patterns exist because unconstrained agents **will** spiral cost, get stuck, and waste resources. These are the guardrails I built after that happened.
+One afternoon a validation agent hit an ambiguous case and started retrying. Not once. Not three times. It cycled through the same error for forty-five minutes, calling the API on every loop, at Opus pricing the entire time. No alarm. No stop condition. Just a quiet spiral I discovered when I opened the billing console the next morning.
+
+That was the day I stopped thinking about this as a software problem and started thinking about it as an operations problem.
+
+These five patterns are what I built. None of them are complicated. All of them are necessary. I'm publishing them so you don't have to discover them the same way I did.
 
 ---
 
 ## The Five Patterns
 
-**1. Idle Watcher** — Pod monitors its own workspace and self-terminates after 30 minutes of inactivity.  
-**2. Wake-the-Founder** — Hard stops on $5 spend, 45 min stuck, 3x same error, data loss, production deploys.  
-**3. Model Complexity Ladder** — Haiku for procedural, Sonnet for standard, Opus for hard problems.  
-**4. Pre-Validation Gate** — One agent on 2–3 samples first. Confirm problem. Dispatch team.  
-**5. Research Turn Budget** — At turn 8 of 10, return PARTIAL. Done beats perfect.
+**Pattern 01 — The Idle Watcher**
 
-Read the full article for the reasoning behind each: [Substack](https://yoursubstack.com) or [LinkedIn](https://yourlinkedin.com).
+*"A process that consumes without producing is an orphan. Orphans cost money."*
+
+A lightweight Python script runs inside your Kubernetes pod as the main process. It watches the workspace for file activity. After thirty minutes of silence, it scales the deployment to zero and exits. No external watchdog. No cron job. No operator watching a dashboard at 2am. The pod knows when it is done and handles its own cleanup.
+
+```
+IDLE_TIMEOUT_SECONDS=1800
+POD_NAMESPACE=your-namespace
+DEPLOYMENT_NAME=your-deployment
+```
 
 ---
 
-## Quick Start (5 Minutes)
+**Pattern 02 — Wake-the-Founder**
 
-### Step 1: Copy Configuration Files
+*"The admiral writes his Night Orders before he sleeps — a precise list of conditions that warrant waking the commanding officer."*
+
+Five dollars. Forty-five minutes. Three identical errors in a row. A pending production deploy. A push to main. Any one of these fires the stop condition. The agent halts and escalates. This is not distrust of the system. It is architectural honesty about where autonomous judgment ends and human judgment must begin. You define the boundary before you need it, not after you discover it was missing.
+
+```
+STOP if: > $5 compute · > 45 min stuck · same error 3x
+         data loss risk · production deploy · push to main
+```
+
+---
+
+**Pattern 03 — The Model Complexity Ladder**
+
+*"Force economy: you do not deploy the carrier group to scout a harbor."*
+
+About sixty percent of what a multi-agent system does is procedural — file reads, text extraction, checklist validation, structured formatting. Haiku handles all of it. Another thirty percent is standard analytical work: content creation, synthesis, judgment calls with clear criteria. Sonnet handles that. The remaining ten percent is genuinely complex: deep pattern analysis, high-stakes architectural decisions, original research. That is Opus country. Running everything on Opus because Opus is impressive is not engineering. It is waste, dressed up as quality.
+
+```
+Simple + low-impact   → Haiku   (60% of work)
+Standard + mid-impact → Sonnet  (30% of work)
+Complex + high-impact → Opus    (10% of work)
+```
+
+---
+
+**Pattern 04 — The Pre-Validation Gate**
+
+*"Reconnaissance before assault. Confirm the objective exists before committing the regiment."*
+
+Before you dispatch six agents in parallel, dispatch one. Give it two or three representative samples and ask it to characterize the problem. Review those findings. Confirm the problem definition is correct. Then dispatch the team with a validated brief. Parallelism is a force multiplier — which means it multiplies mistakes just as efficiently as it multiplies correct work. The gate costs you ten minutes. It saves you from six agents running for an hour on the wrong problem.
+
+```
+1. One agent · 2-3 samples · get findings
+2. Confirm problem definition
+3. Deploy full team with validated brief
+```
+
+---
+
+**Pattern 05 — The Research Turn Budget**
+
+*"The commander does not wait for complete intelligence. He waits for sufficient intelligence."*
+
+Every research agent gets a turn budget. At turn eight of ten, if there is no complete answer, the agent stops making tool calls and returns what it has. It labels the result `PARTIAL:` and describes what is complete and what is missing. This is not failure. This is professional honesty about the state of knowledge at a given moment. Decision makers need eighty percent of the answer on schedule. They do not need one hundred percent of the answer after the deadline has passed.
+
+```
+Turn 8 of 10: STOP. Return what you have. Label it PARTIAL.
+Document gaps. Let the decision-maker decide.
+```
+
+---
+
+## Get Started in 5 Minutes
 
 ```bash
-# Copy CLAUDE.md template to your project
-cp CLAUDE.md /path/to/your/project/CLAUDE.md
-
-# Copy model selection policy
-cp MODEL-SELECTION-POLICY.md /path/to/your/project/.claude/
-
-# Copy settings.json (customize to your environment)
-cp settings.json /path/to/your/project/.claude/
+git clone https://github.com/petersimmons1972/ai-cost-containment.git
+cd ai-cost-containment
+./setup.sh
 ```
 
-### Step 2: Install Idle Watcher (Optional, for Kubernetes)
+The setup script asks two questions: your monthly compute budget per run, and your project name. It patches `CLAUDE.md` automatically. Everything else works as-is.
 
-If you run agents in Kubernetes pods:
+For Kubernetes deployments, add the Idle Watcher:
 
 ```bash
-# Copy the idle watcher script
-cp scripts/idle_watcher.py /path/to/your/deployment/
-
-# Add to your Dockerfile or deployment manifest
-ENV POD_NAMESPACE="your-namespace"
-ENV DEPLOYMENT_NAME="your-deployment"
-ENV IDLE_TIMEOUT_SECONDS="1800"
-
-CMD ["python", "idle_watcher.py"]
+cp scripts/idle_watcher.py /your/deployment/
+# Set env vars: POD_NAMESPACE, DEPLOYMENT_NAME, IDLE_TIMEOUT_SECONDS
 ```
 
-### Step 3: Customize Thresholds
-
-Edit `CLAUDE.md` to match your budget and risk profile:
-
-- `$5` → your compute budget per run
-- `45 minutes` → your stuck-agent timeout
-- `3x` → your error-threshold
-- Model assignments based on your task types
+Full documentation: [petersimmons1972.github.io/ai-cost-containment](https://petersimmons1972.github.io/ai-cost-containment/)
 
 ---
 
-## What Each File Does
+## About
 
-### `CLAUDE.md`
+These patterns came from production. A multi-agent AI system I've been building for automated analytical work required real cost discipline — not as an afterthought, but as architecture.
 
-Project instructions that define cost guardrails. Includes:
-- Wake-the-Founder thresholds (customizable)
-- Pre-Validation Gate rule
-- Research Turn Budget instruction
-- Model selection framework
-- Decision authority thresholds
-
-This is the behavioral policy. Copy it into your project and edit thresholds to match your constraints.
-
-### `MODEL-SELECTION-POLICY.md`
-
-Decision matrix for choosing Haiku, Sonnet, or Opus per task. Includes:
-- Task complexity framework
-- Downstream impact assessment
-- Cost vs. quality tradeoffs
-- Adjustment triggers
-
-Use this when spawning agents. Default to Haiku, upgrade only when necessary.
-
-### `settings.json`
-
-Claude Code configuration template. Includes:
-- Default model: Haiku
-- Deny list: destructive bash commands (rm -rf, force push, hard reset)
-- Hooks for lint and test gates (customize to your stack)
-
-### `scripts/idle_watcher.py`
-
-Kubernetes pod that terminates itself after inactivity. Deploy as your agent's main process.
-
-**Environment variables:**
-- `WORKSPACE_PATH`: Directory to monitor (default: `/workspace`)
-- `IDLE_TIMEOUT_SECONDS`: Inactivity threshold (default: `1800` = 30 min)
-- `POLL_INTERVAL`: Check frequency (default: `60` seconds)
-- `POD_NAMESPACE`: Kubernetes namespace
-- `DEPLOYMENT_NAME`: Deployment to scale down
+Peter Simmons is an AI systems engineer. [LinkedIn](your-linkedin) · [GitHub](https://github.com/petersimmons1972)
 
 ---
 
-## Integration Patterns
-
-### For Local Claude Code Sessions
-
-1. Copy `CLAUDE.md` and `MODEL-SELECTION-POLICY.md` to your project root
-2. Copy `settings.json` to `~/.claude/settings.json`
-3. Edit thresholds in `CLAUDE.md` to match your constraints
-
-### For Kubernetes-Based Agents
-
-1. Deploy `idle_watcher.py` as the pod's main process
-2. Set environment variables via ConfigMap or Deployment spec
-3. The pod self-terminates when idle → no orphaned resources
-
-### For Multi-Agent Orchestration
-
-Implement the patterns in your coordinator or scheduler:
-- **Pre-Validation Gate**: Dispatch 1 agent on samples before full team
-- **Research Turn Budget**: Inject `If you reach turn N of M, return PARTIAL` into research agent briefs
-- **Wake-the-Founder**: Implement checks for cost, time, error thresholds; escalate immediately
-- **Model Complexity Ladder**: Lookup table when assigning models to tasks
-
----
-
-## Cost Impact (Real Numbers)
-
-Based on systems using these patterns:
-
-| Pattern | Impact | Notes |
-|---------|--------|-------|
-| **Idle Watcher** | Eliminates 30-45% of orphaned pod costs | Depends on deployment frequency |
-| **Wake-the-Founder** | Catches 90% of runaway costs before $20/day | Policy layer prevents exponential drift |
-| **Model Ladder** | 60-70% of work is procedural (Haiku) | Cost ≈ 10x cheaper than all-Opus |
-| **Pre-Validation** | Eliminates 40-50% of wasted parallel work | Faster convergence on real problem |
-| **Turn Budget** | Prevents 3-4 hour research sessions | 80% answers in 1 hour >> 100% in 4 hours |
-
----
-
-## Customization Guide
-
-### Change the Budget Threshold
-
-In `CLAUDE.md`, line ~20:
-
-```markdown
-- Compute cost exceeds $5 per run (customize to your budget)
-```
-
-Change `$5` to your limit. This is your circuit breaker.
-
-### Adjust the Idle Timeout
-
-In `idle_watcher.py`, or via environment variable:
-
-```bash
-export IDLE_TIMEOUT_SECONDS=3600  # 1 hour instead of 30 min
-```
-
-Shorter timeout = more aggressive cleanup. Longer = more tolerance for slow operations.
-
-### Modify Model Assignments
-
-In `MODEL-SELECTION-POLICY.md`, edit the decision matrix. For example, if your Sonnet agents are failing:
-
-```markdown
-Complex + high-impact → Opus  (instead of Sonnet)
-Standard + medium-impact → Sonnet (instead of trying Haiku)
-```
-
-Track what works. The matrix is a starting point, not gospel.
-
----
-
-## Monitoring & Alerts
-
-For each pattern, set up observability:
-
-| Pattern | What to Monitor | Alert Threshold |
-|---------|-----------------|-----------------|
-| **Wake-the-Founder** | Cost per run, agent runtime, error rate | Hit any threshold |
-| **Idle Watcher** | Pod cleanup events, orphaned pod count | >1 pod orphaned per day |
-| **Model Ladder** | Cost by model, task completion rate | Opus > 50% of runs |
-| **Pre-Validation** | Pre-validation findings accuracy | <80% accuracy = false positives |
-| **Turn Budget** | PARTIAL vs. COMPLETE research results | >30% PARTIAL = problem definition issue |
-
----
-
-## Troubleshooting
-
-**Q: Idle Watcher isn't triggering**  
-A: Check that `kubectl` is in PATH and the pod has permission to scale its own Deployment. Verify `DEPLOYMENT_NAME` and `POD_NAMESPACE` match your actual resources.
-
-**Q: Turn Budget is too aggressive (stopping at turn 7)**  
-A: Increase the turn threshold. Change `turn 8 of 10` to `turn 9 of 12` in your agent briefs.
-
-**Q: Wake-the-Founder threshold is firing too often**  
-A: Raise the limit. Change `$5` to `$10` in CLAUDE.md. Monitor your actual costs first.
-
-**Q: Agents are using Opus when they should use Haiku**  
-A: The `MODEL-SELECTION-POLICY.md` is a guide, not enforcement. Enforcement requires tooling (dispatch framework, scheduler config, or prompt injection). Add model assignment to your spawn logic.
-
----
-
-## Contributing
-
-These patterns came from real failures and real costs. If you improve them, add new patterns, or find limitations, document and share back.
-
----
-
-## License
-
-MIT. Steal it. Make it yours. The goal is production multi-agent systems that don't require bankruptcy.
-
----
-
-**Read the full story:** [Substack article link]
-
-**Questions?** File an issue or reach out.
+*Released to the public domain. Take what is useful. Return what you improve.*
