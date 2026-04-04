@@ -108,7 +108,7 @@ Full documentation: [petersimmons1972.github.io/ai-cost-containment](https://pet
 
 These patterns came from production. A multi-agent AI system I've been building for automated analytical work required real cost discipline — not as an afterthought, but as architecture.
 
-Peter Simmons is an AI systems engineer. [LinkedIn](your-linkedin) · [GitHub](https://github.com/petersimmons1972)
+Peter Simmons is an AI systems engineer. [LinkedIn](https://www.linkedin.com/in/peter-simmons/) · [GitHub](https://github.com/petersimmons1972)
 
 ---
 
