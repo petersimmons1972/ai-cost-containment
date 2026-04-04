@@ -628,7 +628,37 @@
       margin-top: 0.6rem;
       letter-spacing: 0.02em;
     }
-  </style>
+  
+    /* Copy button */
+    .field-notes-body {
+        position: relative;
+    }
+    .copy-btn {
+        position: absolute;
+        top: 0.75rem;
+        right: 0.75rem;
+        background: transparent;
+        border: 1px solid rgba(201, 168, 76, 0.4);
+        color: #c9a84c;
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.65rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        padding: 0.25rem 0.6rem;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        z-index: 10;
+    }
+    .copy-btn:hover {
+        background: rgba(201, 168, 76, 0.12);
+        border-color: #c9a84c;
+    }
+    .copy-btn.copied {
+        color: #8db4a0;
+        border-color: rgba(141, 180, 160, 0.4);
+    }
+
+    </style>
 </head>
 <body>
 
@@ -1377,5 +1407,43 @@ delivered after the decision was made.</span>
   </div>
 </footer>
 
+
+<script>
+document.querySelectorAll('.field-notes-body').forEach(function(block) {
+    var pre = block.querySelector('pre');
+    if (!pre) return;
+    var btn = document.createElement('button');
+    btn.className = 'copy-btn';
+    btn.textContent = 'Copy';
+    btn.addEventListener('click', function() {
+        var text = pre.innerText;
+        navigator.clipboard.writeText(text).then(function() {
+            btn.textContent = '✓ Copied';
+            btn.classList.add('copied');
+            setTimeout(function() {
+                btn.textContent = 'Copy';
+                btn.classList.remove('copied');
+            }, 2000);
+        }).catch(function() {
+            // Fallback for older browsers
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            btn.textContent = '✓ Copied';
+            btn.classList.add('copied');
+            setTimeout(function() {
+                btn.textContent = 'Copy';
+                btn.classList.remove('copied');
+            }, 2000);
+        });
+    });
+    block.appendChild(btn);
+});
+</script>
 </body>
 </html>
