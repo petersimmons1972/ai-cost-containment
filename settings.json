@@ -1,0 +1,61 @@
+{
+  "env": {
+    "CLAUDE_STATUS_DISPLAY_MODE": "colors",
+    "CLAUDE_STATUS_PLAN": "pro",
+    "CLAUDE_STATUS_INFO_MODE": "emoji"
+  },
+  "permissions": {
+    "allow": [
+      "Bash",
+      "Read",
+      "Edit",
+      "Write",
+      "WebSearch",
+      "WebFetch"
+    ],
+    "deny": [
+      "Bash(rm -rf /)",
+      "Bash(rm -rf /*)",
+      "Bash(git push --force *)",
+      "Bash(git push -f *)",
+      "Bash(git reset --hard *)",
+      "Bash(git clean -fd *)",
+      "Bash(git clean -f *)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/lint-check.sh",
+            "statusMessage": "Running code quality checks"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/test-gate.sh",
+            "statusMessage": "Running tests before bash execution"
+          }
+        ]
+      }
+    ]
+  },
+  "effortLevel": "medium",
+  "skipDangerousModePermissionPrompt": true,
+  "model": "haiku",
+  "comments": {
+    "model": "Default to Haiku. Override per-task in agent spawns.",
+    "deny": "Destructive operations that cannot be undone. Add rules that match your risk profile.",
+    "hooks": "Lint and test gates prevent shipping broken code. Customize to your tech stack.",
+    "effortLevel": "medium = balanced cost/quality. Adjust per project scope."
+  }
+}
