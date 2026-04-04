@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Five Patterns That Keep AI Agents From Burning Your Budget</title>
+<style>
+  /* Minimal styling — designed for clipboard paste into Substack.
+     Open in Chrome, Cmd+A, Cmd+C, paste into Substack editor. */
+  body { font-family: Georgia, serif; max-width: 680px; margin: 40px auto; font-size: 18px; line-height: 1.7; color: #1a1a1a; }
+  h1 { font-size: 2em; line-height: 1.2; margin-bottom: 0.3em; }
+  h2 { font-size: 1.3em; margin-top: 2em; margin-bottom: 0.3em; }
+  em.doctrine { display: block; font-style: italic; color: #444; margin-bottom: 1.2em; border-left: 3px solid #999; padding-left: 1em; }
+  hr { border: none; border-top: 1px solid #ccc; margin: 2.5em 0; }
+  pre { background: #f5f5f5; border: 1px solid #ddd; padding: 1em 1.2em; font-family: 'Courier New', monospace; font-size: 0.82em; line-height: 1.6; overflow-x: auto; white-space: pre; }
+  p { margin: 0 0 1.2em 0; }
+</style>
+</head>
+<body>
+
+<h1>Five Patterns That Keep AI Agents From Burning Your Budget</h1>
+
+<hr>
+
+<p>The morning I realized my agents needed guardrails, I was looking at a billing dashboard that had moved in the wrong direction faster than I expected.</p>
+
+<p>I had built a production AI system to handle automated analysis and reporting — the kind of work that used to require a human analyst parked in front of a screen for hours. The system worked. It worked well enough that I started adding agents. One for data collection. One for validation. One for synthesis. One for formatting. They could run in parallel. They could hand off to each other. They were productive.</p>
+
+<p>They were also unconstrained.</p>
+
+<p>One afternoon a validation agent hit an ambiguous case and started retrying. Not once. Not three times. It cycled through the same error for 45 minutes, calling the API on every loop, burning compute at Opus pricing the entire time. No alarm. No stop condition. Just a quiet spiral I discovered when I opened the billing console the next morning.</p>
+
+<p>That was the day I started building the five patterns I'm going to describe here.</p>
+
+<hr>
+
+<h2>Pattern 1: The Idle Watcher</h2>
+
+<em class="doctrine">"A process that consumes without producing is an orphan. Orphans cost money and produce nothing."</em>
+
+<p>The first thing I shipped was simple, almost embarrassingly so. A pod that monitors its own workspace and terminates itself after 30 minutes of inactivity.</p>
+
+<p>Here is why this matters more than it sounds. When an agent gets stuck — genuinely stuck, not just slow — it doesn't announce itself. It sits there. It may be waiting on a response that isn't coming. It may be in a retry loop that will never succeed. From the outside, it looks like it's working. The billing system agrees.</p>
+
+<p>The Idle Watcher polls the agent's activity metrics on a short interval. If nothing meaningful has happened — no output written, no tool calls completed, no forward progress by any measurable definition — it starts a clock. Thirty minutes later, if the clock hasn't been reset, it scales the pod to zero. Clean shutdown. No orphaned resources.</p>
+
+<p>No external orchestration required. No third-party watchdog service. Just the agent watching itself and a simple kubectl scale call when the condition is met.</p>
+
+<p>The payoff is that infrastructure cleans up after itself. The mental overhead of babysitting running agents dropped to near zero. The compute cost of stuck agents dropped to exactly zero.</p>
+
+<pre>IDLE_TIMEOUT_SECONDS=1800   # 30 minutes (configurable)
+POD_NAMESPACE=your-namespace
+DEPLOYMENT_NAME=your-deployment
+
+# Pod scales itself to 0 on timeout. No external watchdog needed.</pre>
+
+<hr>
+
+<h2>Pattern 2: Wake-the-Founder</h2>
+
+<em class="doctrine">"The admiral writes his Night Orders before he sleeps — a precise list of conditions that warrant waking the commanding officer regardless of the hour."</em>
+
+<p>This one sounds like bean-counting. It is not. It is architecture.</p>
+
+<p>I implemented hard stops on a specific set of conditions: compute spend crossing $5 on a single run, an agent stuck longer than 45 minutes, the same error appearing three times in a row, any operation touching production data, and any deployment to a live environment. When one of these conditions trips, the system halts and notifies me directly.</p>
+
+<p>The principle behind this is simple: if you wouldn't let it happen silently in production, don't let it happen silently in development either. The things that go catastrophically wrong in AI systems are rarely novel. They are the known failure modes — runaway cost, circular loops, data loss, unreviewed production changes — that nobody built a stop condition for because everything seemed fine up until the moment it wasn't.</p>
+
+<p>The Wake-the-Founder pattern is not about distrust of the system. This is about acknowledging that no design anticipates every failure mode, and that a human in the loop at the right moment is cheaper than recovering from a failure after the fact.</p>
+
+<p>The framing I use internally: decision authority should match decision consequence. Routine work runs autonomously. Consequential decisions escalate. The trigger list defines where that boundary sits, and it is explicit rather than assumed.</p>
+
+<pre>STOP and notify if:
+  > $5 compute cost per run
+  > 45 minutes agent runtime without progress
+  Same error 3 consecutive times
+  Any operation involving data loss
+  Any production deployment
+  Any push to main/master branch</pre>
+
+<hr>
+
+<h2>Pattern 3: The Model Complexity Ladder</h2>
+
+<em class="doctrine">"Force economy: you do not deploy the carrier group to scout a harbor."</em>
+
+<p>The most expensive mistake you can make in a multi-agent system is using your most capable model for everything.</p>
+
+<p>I run three tiers. Haiku handles procedural work: file operations, text extraction, format validation, simple yes/no classification, anything with a clear right answer that doesn't require judgment. Sonnet handles the standard workload: analysis, synthesis, drafting, decisions with moderate complexity and downstream consequence. Opus — the most capable and most expensive — handles the genuinely hard problems: complex reasoning, high-stakes decisions, work where being wrong is costly.</p>
+
+<p>The assignment happens at dispatch time, based on two dimensions: task complexity and downstream impact. A task that is simple and low-impact goes to Haiku. A task that is complex and high-impact goes to Opus. The middle cases go to Sonnet.</p>
+
+<p>What I found in practice is that roughly 60 to 70 percent of the work in my system was procedural. I had been running it on Opus because Opus was the model I trusted, and I hadn't stopped to ask whether trust at that level was necessary for that task.</p>
+
+<p>The cost reduction was significant. Speed improved too — Haiku is faster, and faster agents mean shorter end-to-end run times on the work that doesn't need to wait for heavy reasoning.</p>
+
+<pre>Simple + low-impact    →  Haiku   (~60% of work)
+Standard + mid-impact  →  Sonnet  (~30% of work)
+Complex + high-impact  →  Opus    (~10% of work)
+
+Default to the cheapest model that can handle the failure mode.
+Upgrade only when you have a specific reason.</pre>
+
+<hr>
+
+<h2>Pattern 4: The Pre-Validation Gate</h2>
+
+<em class="doctrine">"Reconnaissance before assault. Confirm the objective exists before committing the regiment."</em>
+
+<p>I used to dispatch agents in parallel immediately. Six agents, all starting at once, all operating on the assumption that the problem was understood well enough to act on.</p>
+
+<p>Sometimes that assumption was wrong.</p>
+
+<p>The Pre-Validation Gate is this: before dispatching a full parallel workload, one agent runs on a small sample — two or three cases — and reports findings. I look at those findings. If the problem definition holds, I dispatch the rest. If the findings reveal that the problem was misframed, I've only burned the cost of one agent on a small sample rather than six agents on the full dataset.</p>
+
+<p>The pattern eliminates wasted parallelism. Parallelism is only efficient when the agents are doing the right work. When they're doing the wrong work simultaneously, the efficiency multiplies the waste.</p>
+
+<p>The secondary benefit is often overlooked: the pre-validation findings become the brief for the full dispatch. The agents that follow know more precisely what they're looking for. Convergence is faster. Signal is higher. Total cost — including the pre-validation pass — ends up lower than skipping it.</p>
+
+<pre>1. Select 2-3 representative samples
+2. Dispatch ONE agent to analyze
+3. Review findings — confirm problem definition
+4. If confirmed: deploy full team with validated brief
+5. If misframed: redefine and repeat gate
+
+Cost of the gate: 1 agent × small sample
+Cost of skipping: N agents × wrong work</pre>
+
+<hr>
+
+<h2>Pattern 5: The Research Turn Budget</h2>
+
+<em class="doctrine">"The field commander does not wait for complete intelligence. He waits for sufficient intelligence. The difference is the battle."</em>
+
+<p>Open-ended research is the most expensive workload in any agent system. An agent instructed to "find out everything about X" will keep looking. There is always another source. There is always a deeper thread. The cost is a function of how long you let it run.</p>
+
+<p>I put agents on a turn budget. In a ten-turn window, the rule is this: if you reach turn eight without a complete answer, stop making tool calls and return what you have. Label it PARTIAL. Describe what's missing. Come back with something usable rather than nothing.</p>
+
+<p>The reasoning is not about accepting incomplete work. It is about recognizing what decision-makers actually need. The question they're trying to answer rarely requires perfect information. It requires enough information to decide. An 80-percent answer delivered in time to act on is worth more than a 100-percent answer delivered after the decision was already made by default.</p>
+
+<p>The label matters. PARTIAL results are tracked differently. They don't get confused with complete findings. The system knows what it knows and is honest about what it doesn't.</p>
+
+<p>Done beats perfect. I had to build that into the architecture before my agents believed it.</p>
+
+<pre>Include in every research agent brief:
+
+"If you reach turn 8 of 10 without a complete answer,
+stop tool calls and return a summary labeled PARTIAL:
+with what you have gathered. Do not wait for perfect
+information."</pre>
+
+<hr>
+
+<h2>The Starter Kit</h2>
+
+<p>These five patterns took me longer to build than they should have. Not because they're complicated — none of them are complicated — but because the cost problem wasn't visible until it was.</p>
+
+<p>I've packaged them as a drop-in starter kit: implementation files, configuration templates, decision frameworks. Everything I wish I'd had on day one.</p>
+
+<p>GitHub: <a href="https://github.com/petersimmons1972/ai-cost-containment">github.com/petersimmons1972/ai-cost-containment</a></p>
+
+<p>Full illustrated documentation: <a href="https://www.petersimmons.com/ai-cost-containment">www.petersimmons.com/ai-cost-containment</a></p>
+
+<p>If you're building multi-agent systems, steal it. Make it yours. The patterns are simple enough to adapt to any architecture and specific enough that you don't have to derive them from first principles the way I did.</p>
+
+<p>Share back what you learn. The next person shouldn't start from zero either.</p>
+
+</body>
+</html>
