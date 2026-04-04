@@ -1,6 +1,8 @@
 ![A WWII Operations Room — Edward Ardizzone, c.1943](ardizzone-operations-room-1943.jpg)
 *Edward Ardizzone, "A WWII Operations Room, possibly Italy," c. 1943. Ink and watercolor. Public domain.*
 
+> **[→ Full illustrated showcase with period artwork and diagrams](https://petersimmons1972.github.io/ai-cost-containment/)**
+
 ---
 
 One afternoon a validation agent hit an ambiguous case and started retrying. Not once. Not three times. It cycled through the same error for forty-five minutes, calling the API on every loop, at Opus pricing the entire time. No alarm. No stop condition. Just a quiet spiral I discovered when I opened the billing console the next morning.
