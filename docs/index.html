@@ -857,81 +857,86 @@ The pod scales itself to zero.
         <!-- SVG DIAGRAM: Command panel with circuit breakers -->
         <div class="diagram-wrapper">
           <p class="diagram-label">Diagram 02 — Command Threshold Panel</p>
-          <svg viewBox="0 0 640 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Six circuit breaker switches showing wake-the-founder trigger conditions">
+          <svg viewBox="0 0 640 285" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Six circuit breaker switches showing wake-the-founder trigger conditions">
             <!-- Panel background -->
-            <rect x="20" y="20" width="600" height="240" fill="#091420" stroke="#c9a84c" stroke-width="1.5"/>
+            <rect x="20" y="20" width="600" height="245" fill="#091420" stroke="#c9a84c" stroke-width="1.5"/>
             <line x1="20" y1="20" x2="46" y2="20" stroke="#c9a84c" stroke-width="3"/>
             <line x1="20" y1="20" x2="20" y2="46" stroke="#c9a84c" stroke-width="3"/>
             <line x1="620" y1="20" x2="594" y2="20" stroke="#c9a84c" stroke-width="3"/>
             <line x1="620" y1="20" x2="620" y2="46" stroke="#c9a84c" stroke-width="3"/>
-            <line x1="20" y1="260" x2="46" y2="260" stroke="#c9a84c" stroke-width="3"/>
-            <line x1="20" y1="260" x2="20" y2="234" stroke="#c9a84c" stroke-width="3"/>
-            <line x1="620" y1="260" x2="594" y2="260" stroke="#c9a84c" stroke-width="3"/>
-            <line x1="620" y1="260" x2="620" y2="234" stroke="#c9a84c" stroke-width="3"/>
-
+            <line x1="20" y1="265" x2="46" y2="265" stroke="#c9a84c" stroke-width="3"/>
+            <line x1="20" y1="265" x2="20" y2="239" stroke="#c9a84c" stroke-width="3"/>
+            <line x1="620" y1="265" x2="594" y2="265" stroke="#c9a84c" stroke-width="3"/>
+            <line x1="620" y1="265" x2="620" y2="239" stroke="#c9a84c" stroke-width="3"/>
             <!-- Panel title -->
             <text x="320" y="48" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#c9a84c" letter-spacing="3">COMMAND THRESHOLD PANEL — NIGHT ORDERS</text>
             <line x1="60" y1="58" x2="580" y2="58" stroke="#c9a84c" stroke-width="0.5" opacity="0.4"/>
+            <!-- Six breakers at x = 75, 175, 275, 375, 475, 575 — wider boxes (76px wide) -->
 
-            <!-- Six breakers: columns at x = 80, 180, 280, 380, 480, 580 -->
             <!-- Breaker 01: $5 BUDGET — TRIPPED (red) -->
-            <g transform="translate(80,145)">
-              <rect x="-28" y="-60" width="56" height="106" fill="#1e3448" stroke="#c04a3a" stroke-width="1.5" rx="2"/>
+            <g transform="translate(75,145)">
+              <rect x="-38" y="-62" width="76" height="110" fill="#1e3448" stroke="#c04a3a" stroke-width="1.5" rx="2"/>
               <rect x="-8" y="4" width="16" height="22" fill="#c04a3a" rx="1"/>
-              <circle cx="0" cy="-22" r="10" fill="#c04a3a" opacity="0.9"/>
-              <text x="0" y="-18" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#f0e8d8">!</text>
-              <text x="0" y="50" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#c04a3a" letter-spacing="1">$5 BUDGET</text>
-              <text x="0" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#c04a3a" opacity="0.7">TRIPPED</text>
+              <circle cx="0" cy="-26" r="12" fill="#c04a3a" opacity="0.9"/>
+              <text x="0" y="-21" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#f0e8d8">!</text>
+              <line x1="-38" y1="50" x2="38" y2="50" stroke="#c04a3a" stroke-width="0.5" opacity="0.3"/>
+              <text x="0" y="62" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#c04a3a">$5 BUDGET</text>
+              <text x="0" y="76" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#c04a3a" opacity="0.7">TRIPPED</text>
             </g>
 
             <!-- Breaker 02: 45 MIN — ARMED -->
-            <g transform="translate(180,145)">
-              <rect x="-28" y="-60" width="56" height="106" fill="#1e3448" stroke="#8db4a0" stroke-width="1" rx="2"/>
-              <rect x="-8" y="-32" width="16" height="22" fill="#8db4a0" rx="1" opacity="0.8"/>
-              <circle cx="0" cy="-22" r="10" fill="#8db4a0" opacity="0.3"/>
-              <text x="0" y="50" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#8db4a0" letter-spacing="1">45 MIN</text>
-              <text x="0" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#8db4a0" opacity="0.7">ARMED</text>
+            <g transform="translate(175,145)">
+              <rect x="-38" y="-62" width="76" height="110" fill="#1e3448" stroke="#8db4a0" stroke-width="1" rx="2"/>
+              <rect x="-8" y="-36" width="16" height="22" fill="#8db4a0" rx="1" opacity="0.8"/>
+              <circle cx="0" cy="-26" r="12" fill="#8db4a0" opacity="0.3"/>
+              <line x1="-38" y1="50" x2="38" y2="50" stroke="#8db4a0" stroke-width="0.5" opacity="0.2"/>
+              <text x="0" y="62" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#8db4a0">45 MIN</text>
+              <text x="0" y="76" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#8db4a0" opacity="0.7">ARMED</text>
             </g>
 
             <!-- Breaker 03: 3x ERROR -->
-            <g transform="translate(280,145)">
-              <rect x="-28" y="-60" width="56" height="106" fill="#1e3448" stroke="#8db4a0" stroke-width="1" rx="2"/>
-              <rect x="-8" y="-32" width="16" height="22" fill="#8db4a0" rx="1" opacity="0.8"/>
-              <circle cx="0" cy="-22" r="10" fill="#8db4a0" opacity="0.3"/>
-              <text x="0" y="50" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#8db4a0" letter-spacing="1">3x ERROR</text>
-              <text x="0" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#8db4a0" opacity="0.7">ARMED</text>
+            <g transform="translate(275,145)">
+              <rect x="-38" y="-62" width="76" height="110" fill="#1e3448" stroke="#8db4a0" stroke-width="1" rx="2"/>
+              <rect x="-8" y="-36" width="16" height="22" fill="#8db4a0" rx="1" opacity="0.8"/>
+              <circle cx="0" cy="-26" r="12" fill="#8db4a0" opacity="0.3"/>
+              <line x1="-38" y1="50" x2="38" y2="50" stroke="#8db4a0" stroke-width="0.5" opacity="0.2"/>
+              <text x="0" y="62" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#8db4a0">3x ERROR</text>
+              <text x="0" y="76" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#8db4a0" opacity="0.7">ARMED</text>
             </g>
 
             <!-- Breaker 04: DATA LOSS -->
-            <g transform="translate(380,145)">
-              <rect x="-28" y="-60" width="56" height="106" fill="#1e3448" stroke="#8db4a0" stroke-width="1" rx="2"/>
-              <rect x="-8" y="-32" width="16" height="22" fill="#8db4a0" rx="1" opacity="0.8"/>
-              <circle cx="0" cy="-22" r="10" fill="#8db4a0" opacity="0.3"/>
-              <text x="0" y="50" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#8db4a0" letter-spacing="1">DATA LOSS</text>
-              <text x="0" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#8db4a0" opacity="0.7">ARMED</text>
+            <g transform="translate(375,145)">
+              <rect x="-38" y="-62" width="76" height="110" fill="#1e3448" stroke="#8db4a0" stroke-width="1" rx="2"/>
+              <rect x="-8" y="-36" width="16" height="22" fill="#8db4a0" rx="1" opacity="0.8"/>
+              <circle cx="0" cy="-26" r="12" fill="#8db4a0" opacity="0.3"/>
+              <line x1="-38" y1="50" x2="38" y2="50" stroke="#8db4a0" stroke-width="0.5" opacity="0.2"/>
+              <text x="0" y="62" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#8db4a0">DATA LOSS</text>
+              <text x="0" y="76" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#8db4a0" opacity="0.7">ARMED</text>
             </g>
 
             <!-- Breaker 05: PRODUCTION -->
-            <g transform="translate(480,145)">
-              <rect x="-28" y="-60" width="56" height="106" fill="#1e3448" stroke="#8db4a0" stroke-width="1" rx="2"/>
-              <rect x="-8" y="-32" width="16" height="22" fill="#8db4a0" rx="1" opacity="0.8"/>
-              <circle cx="0" cy="-22" r="10" fill="#8db4a0" opacity="0.3"/>
-              <text x="0" y="50" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#8db4a0" letter-spacing="1">PRODUCTION</text>
-              <text x="0" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#8db4a0" opacity="0.7">ARMED</text>
+            <g transform="translate(475,145)">
+              <rect x="-38" y="-62" width="76" height="110" fill="#1e3448" stroke="#8db4a0" stroke-width="1" rx="2"/>
+              <rect x="-8" y="-36" width="16" height="22" fill="#8db4a0" rx="1" opacity="0.8"/>
+              <circle cx="0" cy="-26" r="12" fill="#8db4a0" opacity="0.3"/>
+              <line x1="-38" y1="50" x2="38" y2="50" stroke="#8db4a0" stroke-width="0.5" opacity="0.2"/>
+              <text x="0" y="62" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#8db4a0">PRODUCTION</text>
+              <text x="0" y="76" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#8db4a0" opacity="0.7">ARMED</text>
             </g>
 
             <!-- Breaker 06: MAIN BRANCH -->
-            <g transform="translate(580,145)">
-              <rect x="-28" y="-60" width="56" height="106" fill="#1e3448" stroke="#8db4a0" stroke-width="1" rx="2"/>
-              <rect x="-8" y="-32" width="16" height="22" fill="#8db4a0" rx="1" opacity="0.8"/>
-              <circle cx="0" cy="-22" r="10" fill="#8db4a0" opacity="0.3"/>
-              <text x="0" y="50" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#8db4a0" letter-spacing="1">MAIN BRANCH</text>
-              <text x="0" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#8db4a0" opacity="0.7">ARMED</text>
+            <g transform="translate(575,145)">
+              <rect x="-38" y="-62" width="76" height="110" fill="#1e3448" stroke="#8db4a0" stroke-width="1" rx="2"/>
+              <rect x="-8" y="-36" width="16" height="22" fill="#8db4a0" rx="1" opacity="0.8"/>
+              <circle cx="0" cy="-26" r="12" fill="#8db4a0" opacity="0.3"/>
+              <line x1="-38" y1="50" x2="38" y2="50" stroke="#8db4a0" stroke-width="0.5" opacity="0.2"/>
+              <text x="0" y="62" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#8db4a0">MAIN BRANCH</text>
+              <text x="0" y="76" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#8db4a0" opacity="0.7">ARMED</text>
             </g>
 
             <!-- Status bar bottom -->
-            <line x1="60" y1="236" x2="580" y2="236" stroke="#c9a84c" stroke-width="0.5" opacity="0.3"/>
-            <text x="320" y="252" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#c9a84c" opacity="0.5" letter-spacing="3">HALT · NOTIFY · AWAIT COMMAND AUTHORITY</text>
+            <line x1="60" y1="241" x2="580" y2="241" stroke="#c9a84c" stroke-width="0.5" opacity="0.3"/>
+            <text x="320" y="257" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#c9a84c" opacity="0.5" letter-spacing="3">HALT · NOTIFY · AWAIT COMMAND AUTHORITY</text>
           </svg>
         </div>
 
@@ -1011,7 +1016,7 @@ This is not optional. It is architectural.</span>
             <polygon points="228,128 412,128 320,46" fill="none" stroke="#c9a84c" stroke-width="2"/>
             <text x="320" y="96" text-anchor="middle" font-family="Playfair Display, serif" font-size="18" font-weight="700" fill="#f0e8d8">OPUS</text>
             <text x="320" y="114" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#f0e8d8" opacity="0.9">Deep Pattern · High-Stakes</text>
-            <text x="320" y="126" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#8db4a0">~10%</text>
+            <text x="320" y="121" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#8db4a0">~10%</text>
 
             <!-- Side axis labels -->
             <text x="44" y="290" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#c9a84c" opacity="0.6">SIMPLE</text>
@@ -1196,76 +1201,80 @@ Cost of skipping: N agents × wrong work</span>
         <!-- SVG DIAGRAM: Turn timeline with gate at turn 8 -->
         <div class="diagram-wrapper">
           <p class="diagram-label">Diagram 05 — Research Turn Budget Timeline</p>
-          <svg viewBox="0 0 640 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ten-turn research timeline with hard stop and partial return at turn 8">
+          <svg viewBox="0 0 680 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ten-turn research timeline with hard stop and partial return at turn 8">
 
             <!-- Track line -->
-            <line x1="40" y1="110" x2="608" y2="110" stroke="#1e3448" stroke-width="3"/>
+            <line x1="30" y1="110" x2="650" y2="110" stroke="#1e3448" stroke-width="3"/>
 
-            <!-- Turns 1–7: GREEN / ACTIVE -->
             <!-- Turn 1 -->
-            <circle cx="76" cy="110" r="18" fill="#1e3448" stroke="#8db4a0" stroke-width="2"/>
-            <text x="76" y="116" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#8db4a0">1</text>
-            <text x="76" y="142" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#8db4a0" opacity="0.7">SEARCH</text>
-            <line x1="94" y1="110" x2="126" y2="110" stroke="#8db4a0" stroke-width="1.5" opacity="0.5"/>
+            <circle cx="66" cy="110" r="18" fill="#1e3448" stroke="#8db4a0" stroke-width="2"/>
+            <text x="66" y="116" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#8db4a0">1</text>
+            <text x="66" y="142" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#8db4a0" opacity="0.85">SEARCH</text>
+            <line x1="84" y1="110" x2="114" y2="110" stroke="#8db4a0" stroke-width="1.5" opacity="0.5"/>
 
             <!-- Turn 2 -->
-            <circle cx="144" cy="110" r="18" fill="#1e3448" stroke="#8db4a0" stroke-width="2"/>
-            <text x="144" y="116" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#8db4a0">2</text>
-            <text x="144" y="142" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#8db4a0" opacity="0.7">FETCH</text>
-            <line x1="162" y1="110" x2="194" y2="110" stroke="#8db4a0" stroke-width="1.5" opacity="0.5"/>
+            <circle cx="132" cy="110" r="18" fill="#1e3448" stroke="#8db4a0" stroke-width="2"/>
+            <text x="132" y="116" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#8db4a0">2</text>
+            <text x="132" y="142" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#8db4a0" opacity="0.85">FETCH</text>
+            <line x1="150" y1="110" x2="180" y2="110" stroke="#8db4a0" stroke-width="1.5" opacity="0.5"/>
 
             <!-- Turn 3 -->
-            <circle cx="212" cy="110" r="18" fill="#1e3448" stroke="#8db4a0" stroke-width="2"/>
-            <text x="212" y="116" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#8db4a0">3</text>
-            <text x="212" y="142" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#8db4a0" opacity="0.7">SEARCH</text>
-            <line x1="230" y1="110" x2="262" y2="110" stroke="#8db4a0" stroke-width="1.5" opacity="0.5"/>
+            <circle cx="198" cy="110" r="18" fill="#1e3448" stroke="#8db4a0" stroke-width="2"/>
+            <text x="198" y="116" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#8db4a0">3</text>
+            <text x="198" y="142" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#8db4a0" opacity="0.85">SEARCH</text>
+            <line x1="216" y1="110" x2="246" y2="110" stroke="#8db4a0" stroke-width="1.5" opacity="0.5"/>
 
             <!-- Turn 4 -->
-            <circle cx="280" cy="110" r="18" fill="#1e3448" stroke="#8db4a0" stroke-width="2"/>
-            <text x="280" y="116" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#8db4a0">4</text>
-            <text x="280" y="142" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#8db4a0" opacity="0.7">ANALYZE</text>
-            <line x1="298" y1="110" x2="330" y2="110" stroke="#8db4a0" stroke-width="1.5" opacity="0.5"/>
+            <circle cx="264" cy="110" r="18" fill="#1e3448" stroke="#8db4a0" stroke-width="2"/>
+            <text x="264" y="116" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#8db4a0">4</text>
+            <text x="264" y="142" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#8db4a0" opacity="0.85">ANALYZE</text>
+            <line x1="282" y1="110" x2="312" y2="110" stroke="#8db4a0" stroke-width="1.5" opacity="0.5"/>
 
             <!-- Turn 5 -->
-            <circle cx="348" cy="110" r="18" fill="#1e3448" stroke="#8db4a0" stroke-width="2"/>
-            <text x="348" y="116" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#8db4a0">5</text>
-            <text x="348" y="142" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#8db4a0" opacity="0.7">FETCH</text>
-            <line x1="366" y1="110" x2="398" y2="110" stroke="#8db4a0" stroke-width="1.5" opacity="0.5"/>
+            <circle cx="330" cy="110" r="18" fill="#1e3448" stroke="#8db4a0" stroke-width="2"/>
+            <text x="330" y="116" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#8db4a0">5</text>
+            <text x="330" y="142" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#8db4a0" opacity="0.85">FETCH</text>
+            <line x1="348" y1="110" x2="378" y2="110" stroke="#8db4a0" stroke-width="1.5" opacity="0.5"/>
 
             <!-- Turn 6 -->
-            <circle cx="416" cy="110" r="18" fill="#1e3448" stroke="#8db4a0" stroke-width="2"/>
-            <text x="416" y="116" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#8db4a0">6</text>
-            <text x="416" y="142" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#8db4a0" opacity="0.7">ANALYZE</text>
-            <line x1="434" y1="110" x2="466" y2="110" stroke="#8db4a0" stroke-width="1.5" opacity="0.5"/>
+            <circle cx="396" cy="110" r="18" fill="#1e3448" stroke="#8db4a0" stroke-width="2"/>
+            <text x="396" y="116" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#8db4a0">6</text>
+            <text x="396" y="142" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#8db4a0" opacity="0.85">ANALYZE</text>
+            <line x1="414" y1="110" x2="444" y2="110" stroke="#8db4a0" stroke-width="1.5" opacity="0.5"/>
 
             <!-- Turn 7 -->
-            <circle cx="484" cy="110" r="18" fill="#1e3448" stroke="#8db4a0" stroke-width="2"/>
-            <text x="484" y="116" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#8db4a0">7</text>
-            <text x="484" y="142" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#8db4a0" opacity="0.7">SEARCH</text>
-            <line x1="502" y1="110" x2="524" y2="110" stroke="#c9a84c" stroke-width="1.5" opacity="0.5" stroke-dasharray="4 2"/>
+            <circle cx="462" cy="110" r="18" fill="#1e3448" stroke="#8db4a0" stroke-width="2"/>
+            <text x="462" y="116" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#8db4a0">7</text>
+            <text x="462" y="142" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#8db4a0" opacity="0.85">SEARCH</text>
+            <line x1="480" y1="110" x2="506" y2="110" stroke="#c9a84c" stroke-width="1.5" opacity="0.5" stroke-dasharray="4 2"/>
 
-            <!-- GATE: TURN 8 — AMBER, HALT -->
-            <circle cx="544" cy="110" r="22" fill="#1e3448" stroke="#c9a84c" stroke-width="3"/>
-            <text x="544" y="117" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="bold" fill="#c9a84c">8</text>
-            <line x1="538" y1="62" x2="550" y2="158" stroke="#c9a84c" stroke-width="2.5"/>
+            <!-- GATE: TURN 8 — AMBER, HALT (vertical gate bar) -->
+            <circle cx="524" cy="110" r="22" fill="#1e3448" stroke="#c9a84c" stroke-width="3"/>
+            <text x="524" y="117" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="bold" fill="#c9a84c">8</text>
+            <line x1="524" y1="64" x2="524" y2="156" stroke="#c9a84c" stroke-width="2.5"/>
 
             <!-- HALT labels above turn 8 -->
-            <text x="544" y="50" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#c9a84c" letter-spacing="2">HALT TOOL CALLS</text>
-            <text x="544" y="34" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#c9a84c">↑ RETURN PARTIAL:</text>
-            <line x1="544" y1="88" x2="544" y2="20" stroke="#c9a84c" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <text x="524" y="52" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#c9a84c" letter-spacing="2">HALT TOOL CALLS</text>
+            <text x="524" y="36" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#c9a84c">↑ RETURN PARTIAL:</text>
+            <line x1="524" y1="88" x2="524" y2="22" stroke="#c9a84c" stroke-width="1.5" stroke-dasharray="3 2"/>
 
-            <!-- Turns 9-10: DARK / UNUSED -->
-            <line x1="566" y1="110" x2="580" y2="110" stroke="#1e3448" stroke-width="2"/>
-            <circle cx="592" cy="110" r="14" fill="#091420" stroke="#c04a3a" stroke-width="1" opacity="0.3"/>
-            <text x="592" y="115" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#c04a3a" opacity="0.3">9</text>
+            <!-- Turn 9 — unused -->
+            <line x1="546" y1="110" x2="570" y2="110" stroke="#1e3448" stroke-width="2"/>
+            <circle cx="588" cy="110" r="16" fill="#091420" stroke="#c04a3a" stroke-width="1" opacity="0.3"/>
+            <text x="588" y="115" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#c04a3a" opacity="0.3">9</text>
+            <line x1="604" y1="110" x2="618" y2="110" stroke="#1e3448" stroke-width="2"/>
+
+            <!-- Turn 10 — unused -->
+            <circle cx="636" cy="110" r="16" fill="#091420" stroke="#c04a3a" stroke-width="1" opacity="0.3"/>
+            <text x="636" y="115" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#c04a3a" opacity="0.3">10</text>
 
             <!-- Legend -->
-            <circle cx="76" cy="190" r="8" fill="#1e3448" stroke="#8db4a0" stroke-width="1.5"/>
-            <text x="92" y="195" font-family="IBM Plex Mono, monospace" font-size="12" fill="#8db4a0">Active research turns</text>
-            <circle cx="300" cy="190" r="8" fill="#1e3448" stroke="#c9a84c" stroke-width="2"/>
-            <text x="316" y="195" font-family="IBM Plex Mono, monospace" font-size="12" fill="#c9a84c">Return PARTIAL: at turn 8</text>
-            <circle cx="530" cy="190" r="8" fill="#091420" stroke="#c04a3a" stroke-width="1" opacity="0.4"/>
-            <text x="546" y="195" font-family="IBM Plex Mono, monospace" font-size="12" fill="#c04a3a" opacity="0.5">Unused</text>
+            <circle cx="66" cy="192" r="8" fill="#1e3448" stroke="#8db4a0" stroke-width="1.5"/>
+            <text x="82" y="197" font-family="IBM Plex Mono, monospace" font-size="12" fill="#8db4a0">Active research turns</text>
+            <circle cx="280" cy="192" r="8" fill="#1e3448" stroke="#c9a84c" stroke-width="2"/>
+            <text x="296" y="197" font-family="IBM Plex Mono, monospace" font-size="12" fill="#c9a84c">Return PARTIAL: at turn 8</text>
+            <circle cx="510" cy="192" r="8" fill="#091420" stroke="#c04a3a" stroke-width="1" opacity="0.4"/>
+            <text x="526" y="197" font-family="IBM Plex Mono, monospace" font-size="12" fill="#c04a3a" opacity="0.5">Turns 9–10 unused</text>
           </svg>
         </div>
 
