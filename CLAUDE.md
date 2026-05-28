@@ -1,3 +1,15 @@
+---
+project: starter-kit
+purpose: Reference template demonstrating five cost-containment patterns for multi-agent AI systems.
+stack: [markdown, bash, javascript]
+status: reference
+entrypoints:
+  - README.md
+  - docs/
+related: [aifleet]
+notes: Published as a GitHub Pages showcase (petersimmons1972.github.io/ai-cost-containment).
+---
+
 # Claude Code Project Instructions
 
 Cost containment patterns for multi-agent AI systems. All rules and configurations below are customizable. Adjust thresholds and model assignments to match your project scope.
