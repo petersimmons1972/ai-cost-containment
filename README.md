@@ -91,7 +91,7 @@ cd ai-cost-containment
 ./setup.sh
 ```
 
-The setup script asks two questions: your monthly compute budget per run, and your project name. It patches `CLAUDE.md` automatically. Everything else works as-is.
+The setup script asks two questions: your monthly compute budget per run, and your project name. It patches `AGENTS.md`, the instruction file, automatically. Copy `AGENTS.md` to your project root; the kit ships no `CLAUDE.md`. Everything else works as-is.
 
 For Kubernetes deployments, add the Idle Watcher:
 

@@ -10,7 +10,7 @@ related: [aifleet]
 notes: Published as a GitHub Pages showcase (petersimmons1972.github.io/ai-cost-containment).
 ---
 
-# Claude Code Project Instructions
+# Agent Project Instructions
 
 Cost containment patterns for multi-agent AI systems. All rules and configurations below are customizable. Adjust thresholds and model assignments to match your project scope.
 

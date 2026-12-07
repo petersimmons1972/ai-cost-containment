@@ -7,12 +7,12 @@ set -euo pipefail
 # No dependencies beyond standard Unix tools.
 # -----------------------------------------------------------------------------
 
-CLAUDE_MD="$(dirname "$0")/CLAUDE.md"
+AGENTS_MD="$(dirname "$0")/AGENTS.md"
 
 # --- Verify prerequisites ----------------------------------------------------
 
-if [ ! -f "$CLAUDE_MD" ]; then
-    echo "Error: CLAUDE.md not found at $CLAUDE_MD"
+if [ ! -f "$AGENTS_MD" ]; then
+    echo "Error: AGENTS.md not found at $AGENTS_MD"
     echo "Run this script from the repository root."
     exit 1
 fi
@@ -41,18 +41,18 @@ PROJECT="${PROJECT_INPUT:-my-project}"
 
 echo ""
 
-# --- Patch CLAUDE.md ---------------------------------------------------------
+# --- Patch AGENTS.md ---------------------------------------------------------
 
 # Replace the default $5 budget threshold with the user's value.
 # The pattern targets the specific line in the Wake-the-Founder section.
 if sed --version 2>/dev/null | grep -q GNU; then
     # GNU sed (Linux)
-    sed -i "s/Compute cost exceeds \\\$5 per run/Compute cost exceeds \$$BUDGET per run/g" "$CLAUDE_MD"
-    sed -i "s/> \\\$5 compute/> \$$BUDGET compute/g" "$CLAUDE_MD"
+    sed -i "s/Compute cost exceeds \\\$5 per run/Compute cost exceeds \$$BUDGET per run/g" "$AGENTS_MD"
+    sed -i "s/> \\\$5 compute/> \$$BUDGET compute/g" "$AGENTS_MD"
 else
     # BSD sed (macOS)
-    sed -i '' "s/Compute cost exceeds \\\$5 per run/Compute cost exceeds \$$BUDGET per run/g" "$CLAUDE_MD"
-    sed -i '' "s/> \\\$5 compute/> \$$BUDGET compute/g" "$CLAUDE_MD"
+    sed -i '' "s/Compute cost exceeds \\\$5 per run/Compute cost exceeds \$$BUDGET per run/g" "$AGENTS_MD"
+    sed -i '' "s/> \\\$5 compute/> \$$BUDGET compute/g" "$AGENTS_MD"
 fi
 
 # --- Summary -----------------------------------------------------------------
@@ -65,6 +65,6 @@ echo "  Idle timeout: 30 minutes (edit IDLE_TIMEOUT_SECONDS to change)"
 echo "  Default model: haiku (cheapest; upgrade per-task as needed)"
 echo "  Destructive commands blocked in settings.json"
 echo ""
-echo "You're ready. Add CLAUDE.md to your project root."
+echo "You're ready. Add AGENTS.md to your project root (no CLAUDE.md is needed)."
 echo "Full documentation: https://petersimmons1972.github.io/ai-cost-containment/"
 echo ""
